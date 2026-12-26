@@ -29,7 +29,7 @@ private _prefixLength = count USER_MARKER_PREFIX;
         // Name im Format der Engine: _USER_DEFINED #<Spieler-ID>/<Marker-ID>/<Kanal>
         private _owner = ((_x select [_prefixLength]) splitString "/") param [0, ""];
 
-        if (_owner isNotEqualTo "" && {_owner isNotEqualTo _ownId}) then {
+        if (_owner isNotEqualTo "" && _owner isNotEqualTo _ownId) then {
             (_result getOrDefault [_owner, [], true]) pushBack _x;
         };
     };

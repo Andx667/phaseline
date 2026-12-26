@@ -15,8 +15,8 @@ class RscButtonMenuCancel;
 class GVAR(saveDialog) {
     idd = -1;
     movingEnable = 0;
-    onLoad = QUOTE(_this call FUNC(onSaveDialogLoad));
-    onUnload = QUOTE(_this call FUNC(onSaveDialogUnload));
+    onLoad = QUOTE(call FUNC(onSaveDialogLoad));
+    onUnload = QUOTE(call FUNC(onSaveDialogUnload));
 
     class controlsBackground {
         class Title: RscText {
