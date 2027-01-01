@@ -14,29 +14,31 @@ sort-direction: ascending
 # so a drafted release's notes group changes the same way CHANGELOG.md does.
 categories:
   - title: 'Added'
-    labels:
-      - 'changelog/added'
+    when:
+      label: 'changelog/added'
   - title: 'Changed'
-    labels:
-      - 'changelog/changed'
+    when:
+      label: 'changelog/changed'
   - title: 'Deprecated'
-    labels:
-      - 'changelog/deprecated'
+    when:
+      label: 'changelog/deprecated'
   - title: 'Removed'
-    labels:
-      - 'changelog/removed'
+    when:
+      label: 'changelog/removed'
   - title: 'Fixed'
-    labels:
-      - 'changelog/fixed'
+    when:
+      label: 'changelog/fixed'
   - title: 'Security'
-    labels:
-      - 'changelog/security'
+    when:
+      label: 'changelog/security'
+  # Drops matching PRs before the changelog is built.
+  - type: 'pre-exclude'
+    when:
+      labels:
+        - 'ignore-changelog'
+        - 'tools'
 
-exclude-labels:
-  - 'ignore-changelog'
-  - 'tools'
-
-change-template: '* $TITLE (#$NUMBER) by $AUTHOR'
+change-template: '* $CHANGE_TITLE ($CHANGE_REFERENCE) by $CHANGE_AUTHOR'
 template: |
   _Requires [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACE3](https://github.com/acemod/ACE3)._
 
